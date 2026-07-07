@@ -1,0 +1,609 @@
+<!-- Interactive Navigation Bar -->
+<header class="navbar-container">
+  <div class="navbar-wrapper container">
+    <div class="logo-area" (click)="scrollToSection('home')">
+      <img src="https://green-network.in/wp-content/themes/greennetwork/images/logo.png" alt="Green Network" class="company-logo" />
+    </div>
+
+    <!-- Desktop Navigation Linkage -->
+    <nav class="desktop-menu">
+      <a (click)="scrollToSection('home')" [class.active]="activeSection === 'home'">Home</a>
+      <a (click)="scrollToSection('solutions')" [class.active]="activeSection === 'solutions'">Solutions</a>
+      <a (click)="scrollToSection('configurator')" [class.active]="activeSection === 'configurator'">Office Setup</a>
+      <a (click)="scrollToSection('products')" [class.active]="activeSection === 'products'">Products</a>
+      <a (click)="scrollToSection('partners')" [class.active]="activeSection === 'partners'">Alliances</a>
+      <a (click)="scrollToSection('contact')" [class.active]="activeSection === 'contact'">Contact</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <a class="nav-phone" href="tel:01142461227">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        011-4246-1227
+      </a>
+      <button class="cta-button-glow" (click)="scrollToSection('contact')">Get Quote</button>
+      
+      <!-- Hamburger Menu Icon -->
+      <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle Navigation">
+        <svg *ngIf="!mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg *ngIf="mobileMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay Menu -->
+  <div class="mobile-menu-drawer" [class.open]="mobileMenuOpen">
+    <nav class="mobile-menu-links">
+      <a (click)="scrollToSection('home')">Home</a>
+      <a (click)="scrollToSection('solutions')">Solutions</a>
+      <a (click)="scrollToSection('configurator')">Office Configurator</a>
+      <a (click)="scrollToSection('products')">Products</a>
+      <a (click)="scrollToSection('partners')">Alliances</a>
+      <a (click)="scrollToSection('contact')">Contact Us</a>
+      <div class="mobile-menu-contact">
+        <p><strong>Email:</strong> sales&#64;green-network.in</p>
+        <p><strong>Hotline:</strong> 011-42461227 / 8010801095</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section - Premium Split Layout -->
+<section id="home" class="hero-section">
+  <!-- Slide panels -->
+  <div class="hero-track" [style.transform]="'translateX(-' + activeSlide * 100 + '%)'">
+    <div *ngFor="let slide of heroSlides; let i = index" class="hero-panel">
+      <!-- Left: Text Content -->
+      <div class="hero-text-side">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          {{ slide.subtitle }}
+        </div>
+        <h1 class="hero-heading">{{ slide.title }}</h1>
+        <p class="hero-description">{{ slide.description }}</p>
+        <div class="hero-ctas">
+          <button class="btn-primary hero-btn" (click)="scrollToSection(slide.link)">
+            {{ slide.cta }}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="btn-outline-hero" (click)="scrollToSection('configurator')">
+            Build Office Setup
+          </button>
+        </div>
+        <!-- Slide Indicator Pills -->
+        <div class="hero-pills">
+          <button *ngFor="let s of heroSlides; let j = index" 
+                  class="pill-btn" 
+                  [class.active]="activeSlide === j"
+                  (click)="setSlide(j)">
+            <span class="pill-bar"></span>
+          </button>
+        </div>
+      </div>
+      <!-- Right: Image -->
+      <div class="hero-image-side">
+        <div class="hero-img-frame">
+          <img [src]="slide.image" [alt]="slide.title" class="hero-img" />
+          <!-- Floating Tag -->
+          <div class="hero-float-tag">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Enterprise Ready
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow Controls -->
+  <button class="hero-arrow prev-arrow" (click)="prevSlide()" aria-label="Previous">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-arrow next-arrow" (click)="nextSlide()" aria-label="Next">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</section>
+
+
+<!-- Company Fast Stats Info Banner -->
+<section class="stats-ribbon">
+  <div class="container stats-wrapper">
+    <div class="stat-item">
+      <h3>7+ Years</h3>
+      <p>Industry Leadership</p>
+    </div>
+    <div class="stat-item">
+      <h3>1000s</h3>
+      <p>Satisfied Enterprise Clients</p>
+    </div>
+    <div class="stat-item">
+      <h3>5+</h3>
+      <p>Nationwide Offices</p>
+    </div>
+    <div class="stat-item">
+      <h3>24/7</h3>
+      <p>Premium System Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- Core Business Solutions Section -->
+<section id="solutions" class="solutions-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag font-glow">SERVICES ARCHITECTURE</span>
+      <h2>Virtual Era Communication Infrastructure</h2>
+      <p>Customized, high-end communication networks, boardroom AV designs, and security suites tailored for modern enterprise workflows.</p>
+    </div>
+
+    <div class="solutions-grid">
+      <div *ngFor="let solution of solutions" class="solution-card glass-card">
+        <div class="card-icon-box">
+          <svg class="solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path [attr.d]="solution.icon" />
+          </svg>
+        </div>
+        <h3 class="card-title">{{ solution.title }}</h3>
+        <p class="card-subtitle">{{ solution.subtitle }}</p>
+        <p class="card-desc">{{ solution.description }}</p>
+        <hr class="card-divider" />
+        <ul class="card-points">
+          <li *ngFor="let point of solution.points">
+            <svg class="bullet-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            {{ point }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive "Virtual Era" Configurator Widget -->
+<section id="configurator" class="configurator-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag font-glow">INTERACTIVE CONFIGURATOR</span>
+      <h2>Design Your Virtual Office System</h2>
+      <p>Tailor your IT infrastructure needs. Choose your scale and options to get an instant specification and pricing model proposal.</p>
+    </div>
+
+    <div class="configurator-grid glass-card">
+      <!-- Configuration Controls -->
+      <div class="config-inputs">
+        <div class="input-group">
+          <h4>1. Select Office Workspace Scale</h4>
+          <div class="office-size-selectors">
+            <button class="selector-btn" [class.active]="configOfficeSize === 'small'" (click)="selectOfficeSize('small')">
+              <span class="size-title">Small Office</span>
+              <span class="size-desc">1 - 15 workstations</span>
+            </button>
+            <button class="selector-btn" [class.active]="configOfficeSize === 'medium'" (click)="selectOfficeSize('medium')">
+              <span class="size-title">Medium Office</span>
+              <span class="size-desc">16 - 50 workstations</span>
+            </button>
+            <button class="selector-btn" [class.active]="configOfficeSize === 'large'" (click)="selectOfficeSize('large')">
+              <span class="size-title">Large Enterprise</span>
+              <span class="size-desc">50+ workstations</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <h4>2. Select Required Core Modules</h4>
+          <div class="needs-checklist">
+            <label class="check-tile" [class.checked]="configNeeds.headsets">
+              <input type="checkbox" [checked]="configNeeds.headsets" (change)="toggleNeed('headsets')" />
+              <span class="check-box-ui"></span>
+              <div class="check-text">
+                <span class="tile-title">Wired/Wireless Headsets</span>
+                <span class="tile-desc">Premium noise-cancelling Voix headsets for agent desks</span>
+              </div>
+            </label>
+
+            <label class="check-tile" [class.checked]="configNeeds.voice">
+              <input type="checkbox" [checked]="configNeeds.voice" (change)="toggleNeed('voice')" />
+              <span class="check-box-ui"></span>
+              <div class="check-text">
+                <span class="tile-title">Voice Servers (IP PBX / SIP)</span>
+                <span class="tile-desc">Avaya or NEC telephone networks and routing systems</span>
+              </div>
+            </label>
+
+            <label class="check-tile" [class.checked]="configNeeds.av">
+              <input type="checkbox" [checked]="configNeeds.av" (change)="toggleNeed('av')" />
+              <span class="check-box-ui"></span>
+              <div class="check-text">
+                <span class="tile-title">AV & Boardroom Conferencing</span>
+                <span class="tile-desc">Polycom camera feeds, screens, and acoustic systems</span>
+              </div>
+            </label>
+
+            <label class="check-tile" [class.checked]="configNeeds.cabling">
+              <input type="checkbox" [checked]="configNeeds.cabling" (change)="toggleNeed('cabling')" />
+              <span class="check-box-ui"></span>
+              <div class="check-text">
+                <span class="tile-title">Network Infrastructure & Cabling</span>
+                <span class="tile-desc">Cisco managed routing layers and fiber core layout</span>
+              </div>
+            </label>
+
+            <label class="check-tile" [class.checked]="configNeeds.security">
+              <input type="checkbox" [checked]="configNeeds.security" (change)="toggleNeed('security')" />
+              <span class="check-box-ui"></span>
+              <div class="check-text">
+                <span class="tile-title">Surveillance & Campus Wi-Fi</span>
+                <span class="tile-desc">Intelligent AI dome cameras and UTM edge firewalls</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configurator Calculations Output -->
+      <div class="config-output" *ngIf="configResult">
+        <div class="output-inner">
+          <span class="output-tag">REALTIME CONFIGURATION RECOMMENDATION</span>
+          
+          <div class="price-estimate-box">
+            <span class="price-label">Estimated Setup Budget</span>
+            <span class="price-value text-glow-accent">{{ configResult.priceRange }}</span>
+            <span class="price-disclaimer">*Hardware + custom physical layout deployment consultation included.</span>
+          </div>
+
+          <div class="output-details">
+            <h5>Recommended Hardware Stack</h5>
+            <ul class="recommended-models-list">
+              <li *ngFor="let model of configResult.recommendedModels">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bullet-star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {{ model }}
+              </li>
+            </ul>
+
+            <h5 style="margin-top: 1.5rem;">Deployment Scope Overview</h5>
+            <ul class="scope-overview-list">
+              <li *ngFor="let spec of configResult.specs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bullet-dot"><circle cx="12" cy="12" r="10"/></svg>
+                {{ spec }}
+              </li>
+            </ul>
+          </div>
+
+          <button class="btn-primary full-width font-glow" (click)="scrollToSection('contact')">
+            Get Proposal For This Setup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Premium Product Showcase Segment -->
+<section id="products" class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag font-glow">PRODUCT SHOWCASE</span>
+      <h2>Explore Premier Hardware Solutions</h2>
+      <p>Browse our selection of top-performing telecom devices and communication systems. Standard company images preserved.</p>
+    </div>
+
+    <!-- Filter Buttons Bar -->
+    <div class="filters-bar">
+      <button class="filter-btn" [class.active]="selectedCategory === 'all'" (click)="setFilter('all')">All Products</button>
+      <button class="filter-btn" [class.active]="selectedCategory === 'headsets'" (click)="setFilter('headsets')">Headsets</button>
+      <button class="filter-btn" [class.active]="selectedCategory === 'voice'" (click)="setFilter('voice')">Voice Servers</button>
+      <button class="filter-btn" [class.active]="selectedCategory === 'av'" (click)="setFilter('av')">AV Conference</button>
+      <button class="filter-btn" [class.active]="selectedCategory === 'infrastructure'" (click)="setFilter('infrastructure')">Infrastructure</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid">
+      <div *ngFor="let product of filteredProducts" class="product-card glass-card">
+        <div class="product-img-container">
+          <!-- Preserving original product images exactly -->
+          <img [src]="product.image" [alt]="product.name" class="product-image" loading="lazy" />
+          <span class="product-badge">{{ product.category | uppercase }}</span>
+        </div>
+        <div class="product-info-box">
+          <h3 class="product-title">{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description }}</p>
+          <button class="btn-product-detail" (click)="openProductDetail(product)">
+            View Specifications
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product Detail Modal Overlay -->
+<div class="modal-overlay" *ngIf="selectedProduct" (click)="closeProductDetail()">
+  <div class="modal-card glass-card" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="closeProductDetail()" aria-label="Close details">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    
+    <div class="modal-grid">
+      <div class="modal-image-box">
+        <img [src]="selectedProduct.image" [alt]="selectedProduct.name" class="modal-image" />
+      </div>
+      <div class="modal-details-box">
+        <span class="modal-category text-glow-accent">{{ selectedProduct.category | uppercase }}</span>
+        <h2 class="modal-title">{{ selectedProduct.name }}</h2>
+        <p class="modal-desc">{{ selectedProduct.description }}</p>
+
+        <div class="modal-features">
+          <h4>Key Features</h4>
+          <ul>
+            <li *ngFor="let feat of selectedProduct.features">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              {{ feat }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-specs">
+          <h4>Technical Specifications</h4>
+          <table class="specs-table">
+            <tbody>
+              <tr *ngFor="let spec of selectedProduct.specs | keyvalue">
+                <td class="spec-label">{{ spec.key }}</td>
+                <td class="spec-value">{{ spec.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-primary full-width" style="margin-top: 1.5rem;" (click)="closeProductDetail(); scrollToSection('contact')">
+          Request Quote for this Product
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- World-Class Alliances Infinite Carousel -->
+<section id="partners" class="alliances-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag font-glow">BUSINESS ALLIANCES</span>
+      <h2>Our Premium Technology Partners</h2>
+      <p>Deploying solutions backed by world-class telecommunication and security giants.</p>
+    </div>
+
+    <!-- Endless CSS Marquee -->
+    <div class="alliances-marquee-container">
+      <div class="marquee-track">
+        <!-- Loop 1 -->
+        <div class="alliance-logo-badge" *ngFor="let brand of alliances">
+          <span class="brand-text">{{ brand.name }}</span>
+        </div>
+        <!-- Loop 2 (For infinite effect) -->
+        <div class="alliance-logo-badge" *ngFor="let brand of alliances">
+          <span class="brand-text">{{ brand.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Quote Multi-step Form Wizard -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag font-glow">CONNECT WITH US</span>
+      <h2>Consult Our Enterprise Telecom Architects</h2>
+      <p>Reach out to request custom designs, schedule deployment consultations, or receive volume equipment pricing.</p>
+    </div>
+
+    <div class="contact-card-wrapper glass-card">
+      <div class="contact-form-side">
+        <!-- Steps Progress Bar -->
+        <div class="form-steps-indicator">
+          <div class="step-dot" [class.active]="currentFormStep >= 1" [class.completed]="currentFormStep > 1">
+            <span class="step-num" *ngIf="currentFormStep <= 1">1</span>
+            <span class="step-check" *ngIf="currentFormStep > 1">✓</span>
+            <span class="step-label">Company</span>
+          </div>
+          <div class="step-line" [class.filled]="currentFormStep > 1"></div>
+          <div class="step-dot" [class.active]="currentFormStep >= 2" [class.completed]="currentFormStep > 2">
+            <span class="step-num" *ngIf="currentFormStep <= 2">2</span>
+            <span class="step-check" *ngIf="currentFormStep > 2">✓</span>
+            <span class="step-label">Solutions</span>
+          </div>
+          <div class="step-line" [class.filled]="currentFormStep > 2"></div>
+          <div class="step-dot" [class.active]="currentFormStep >= 3" [class.completed]="isSubmitted">
+            <span class="step-num" *ngIf="!isSubmitted">3</span>
+            <span class="step-check" *ngIf="isSubmitted">✓</span>
+            <span class="step-label">Message</span>
+          </div>
+        </div>
+
+        <!-- Submission Status Overlay -->
+        <div class="form-status-box" *ngIf="isSubmitted">
+          <div class="success-icon-animation">
+            <svg viewBox="0 0 52 52">
+              <circle class="success-circle" cx="26" cy="26" r="25" fill="none"/>
+              <path class="success-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+          </div>
+          <h3>Proposal Request Submitted!</h3>
+          <p>Thank you. Our executive team will reach out to you within 24 business hours with your customized system architecture draft.</p>
+          <button class="btn-secondary" (click)="resetQuoteForm()">Submit Another Request</button>
+        </div>
+
+        <!-- Active Form Fields -->
+        <form #quoteForm="ngForm" (ngSubmit)="submitQuote()" *ngIf="!isSubmitted">
+          
+          <!-- Step 1: Corporate Details -->
+          <div class="form-step-content" *ngIf="currentFormStep === 1">
+            <h3>Corporate Details</h3>
+            <div class="form-field-grid">
+              <div class="field-item">
+                <label for="compName">Contact Name *</label>
+                <input type="text" id="compName" name="name" [(ngModel)]="formData.name" required placeholder="John Doe" #nameModel="ngModel" />
+                <span class="field-error" *ngIf="nameModel.invalid && nameModel.touched">Name is required</span>
+              </div>
+              <div class="field-item">
+                <label for="compEmail">Corporate Email *</label>
+                <input type="email" id="compEmail" name="email" [(ngModel)]="formData.email" required email placeholder="john&#64;company.com" #emailModel="ngModel" />
+                <span class="field-error" *ngIf="emailModel.invalid && emailModel.touched">Valid email is required</span>
+              </div>
+              <div class="field-item">
+                <label for="compPhone">Contact Number *</label>
+                <input type="tel" id="compPhone" name="phone" [(ngModel)]="formData.phone" required placeholder="011-42461227" #phoneModel="ngModel" />
+                <span class="field-error" *ngIf="phoneModel.invalid && phoneModel.touched">Phone number is required</span>
+              </div>
+              <div class="field-item">
+                <label for="compCompany">Company / Institution Name</label>
+                <input type="text" id="compCompany" name="company" [(ngModel)]="formData.company" placeholder="Green Network Ltd." />
+              </div>
+            </div>
+            
+            <div class="form-navigation-actions">
+              <span class="req-disclaimer">* Required Fields</span>
+              <button type="button" class="btn-primary" [disabled]="nameModel.invalid || emailModel.invalid || phoneModel.invalid" (click)="nextFormStep()">
+                Continue
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: System Specifications -->
+          <div class="form-step-content" *ngIf="currentFormStep === 2">
+            <h3>Select Target Solutions</h3>
+            <p style="color: var(--text-sub); margin-bottom: 1.5rem; font-size: 0.9rem;">Select the modules you want included in your request.</p>
+            
+            <div class="solutions-tiles-grid">
+              <label class="solution-select-tile" [class.selected]="formData.solutions.voice">
+                <input type="checkbox" name="solVoice" [(ngModel)]="formData.solutions.voice" />
+                <span class="check-indicator"></span>
+                Voice & IP PBX Systems
+              </label>
+
+              <label class="solution-select-tile" [class.selected]="formData.solutions.av">
+                <input type="checkbox" name="solAv" [(ngModel)]="formData.solutions.av" />
+                <span class="check-indicator"></span>
+                AV & Boardroom Integration
+              </label>
+
+              <label class="solution-select-tile" [class.selected]="formData.solutions.networking">
+                <input type="checkbox" name="solNetworking" [(ngModel)]="formData.solutions.networking" />
+                <span class="check-indicator"></span>
+                Structured Cabling & Networking
+              </label>
+
+              <label class="solution-select-tile" [class.selected]="formData.solutions.security">
+                <input type="checkbox" name="solSecurity" [(ngModel)]="formData.solutions.security" />
+                <span class="check-indicator"></span>
+                CCTV Surveillance & Wireless WiFi
+              </label>
+            </div>
+
+            <div class="form-navigation-actions">
+              <button type="button" class="btn-secondary" (click)="prevFormStep()">Back</button>
+              <button type="button" class="btn-primary" (click)="nextFormStep()">
+                Next Step
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Message & Submit -->
+          <div class="form-step-content" *ngIf="currentFormStep === 3">
+            <h3>Special Instructions & Message</h3>
+            
+            <div class="field-item full-width" style="margin-bottom: 1.5rem;">
+              <label for="msgArea">Describe your requirements (Workstations count, timeline, brand preference...)</label>
+              <textarea id="msgArea" name="message" [(ngModel)]="formData.message" rows="5" placeholder="Specify any custom specs here..."></textarea>
+            </div>
+
+            <div class="form-navigation-actions">
+              <button type="button" class="btn-secondary" (click)="prevFormStep()">Back</button>
+              <button type="submit" class="btn-primary font-glow" [disabled]="quoteForm.invalid || isSubmitting">
+                <span *ngIf="!isSubmitting">Submit Request</span>
+                <span *ngIf="isSubmitting" class="loading-spinner"></span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Info Sidebar -->
+      <div class="contact-info-side">
+        <div class="sidebar-block">
+          <h4>Direct Inquiries</h4>
+          <p class="sidebar-contact-info">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sidebar-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            <a href="mailto:sales&#64;green-network.in">sales&#64;green-network.in</a>
+          </p>
+          <p class="sidebar-contact-info">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sidebar-icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            011-42461227 / 8750022244
+          </p>
+        </div>
+
+        <div class="sidebar-block">
+          <h4>Office Address</h4>
+          <p class="address-text">
+            <strong>Green Network Telecom Pvt Ltd</strong><br />
+            C-479 | 3rd Floor | Vikaspuri<br />
+            New Delhi, Pincode : 110018
+          </p>
+        </div>
+
+        <div class="sidebar-block">
+          <h4>Business Operations</h4>
+          <p class="address-text">
+            Monday - Saturday<br />
+            09:30 AM - 06:30 PM (IST)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Google Map Embed & Modern Address Section -->
+<section class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.764282093266!2d77.06983331465342!3d28.63682598241616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d04c6d6aaaaab%3A0x9d868ce613f3d5a!2sGreen+Network+Telecom+Pvt+Ltd!5e0!3m2!1sen!2sin!4v1513336272266" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<!-- Premium Footer Section -->
+<footer class="main-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand-box">
+      <img src="https://green-network.in/wp-content/themes/greennetwork/images/logo.png" alt="Green Network Logo" class="footer-logo" />
+      <p>India’s premiere marketing organization providing state-of-the-art corporate telecom, AV boardroom displays, and structured cabling integrations.</p>
+    </div>
+    
+    <div class="footer-links-box">
+      <h4>Our Solutions</h4>
+      <ul>
+        <li><a (click)="scrollToSection('solutions')">Voice Communication</a></li>
+        <li><a (click)="scrollToSection('solutions')">Boardroom AV Integration</a></li>
+        <li><a (click)="scrollToSection('solutions')">Networking & Cabling</a></li>
+        <li><a (click)="scrollToSection('solutions')">Wi-Fi & AI Surveillance</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links-box">
+      <h4>Company Info</h4>
+      <ul>
+        <li><a (click)="scrollToSection('home')">About Us</a></li>
+        <li><a (click)="scrollToSection('partners')">Our Alliances</a></li>
+        <li><a (click)="scrollToSection('contact')">Career Inquiries</a></li>
+        <li><a (click)="scrollToSection('contact')">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <p>&copy; 2026 Green Network Telecom Pvt Ltd. Rebuilt in Angular 19. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Twitter">TW</a>
+      <a href="#" aria-label="WhatsApp">WA</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer>
